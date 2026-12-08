@@ -1,0 +1,152 @@
+name: Skyscape light
+products:
+  - id: 0wafbgj0knrntpim
+    manufacturer: LSC Smart Connect
+entities:
+  - entity: switch
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+
+  - entity: light
+    icon: mdi:circle
+    dps:
+      - id: 63
+        type: boolean
+        name: switch
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        name: color_temp
+        type: integer
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+
+  - entity: light
+    name: Halo
+    icon: "mdi:circle-outline"
+    dps:
+      - id: 54
+        type: boolean
+        name: switch
+      - id: 24
+        name: rgbhsv
+        type: hex
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+      - id: 24
+        type: hex
+        name: brightness
+        range:
+          min: 0
+          max: 1000
+        mask: "00000000FFFF"
+
+  - entity: select
+    translation_key: mode
+    category: config
+    dps:
+      - id: 21
+        type: string
+        name: option
+        mapping:
+          - dps_val: white
+            value: White
+          - dps_val: colour
+            value: Colour
+          - dps_val: sky
+            value: Effect
+          - dps_val: scene
+            value: Scene
+
+  - entity: select
+    translation_key: initial_state
+    category: config
+    dps:
+      - id: 34
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: true
+            value: "off"
+          - dps_val: false
+            value: "on"
+
+
+  - entity: select
+    name: Effect
+    icon: "mdi:creation"
+    dps:
+      - id: 64
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: "AAM="
+            value: Cloudy blue sky
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+          - dps_val: "AAE="
+            value: Sunrise
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+          - dps_val: "AAQ="
+            value: Sunset
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+          - dps_val: "AAU="
+            value: Afterglow
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+          - dps_val: "ABE="
+            value: Dazzling
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+          - dps_val: "ABI="
+            value: Jump
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+          - dps_val: "ABQ="
+            value: Step change
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+          - dps_val: "ABU="
+            value: Breathing
+            constraint: work_mode
+            conditions:
+              - dps_val: sky
+      - id: 21
+        type: string
+        name: work_mode
+        hidden: true
